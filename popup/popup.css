@@ -1,0 +1,18 @@
+body { width: 372px; max-height: 600px; }
+.hero, .empty .hero { min-height: 115px; padding-block: 4px 28px; }
+.hero-value { font-size: 36px; }
+.content { padding-bottom: 6px; }
+.source-toggle { margin: 0; padding-block: 8px; }
+.metrics { margin: 4px 0 10px; }
+.summary-grid { padding: 6px var(--card-padding); }
+.row { padding: 1.5px 0; font-size: 12.5px; }
+.open-panel {
+  flex: none;
+  margin: 3px var(--gutter) 9px;
+  color: var(--accent);
+  border: none;
+  background: var(--tint);
+}
+.open-panel:hover { background: #d5eadd; }
+#summaryAlerts { padding: 8px 12px; font-weight: 550; white-space: pre-line; }
+.foot { padding-block: 8px; }

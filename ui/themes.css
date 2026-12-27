@@ -1,0 +1,83 @@
+:root[data-theme], .panel[data-theme] {
+  --cream: color-mix(in srgb, var(--paper), var(--ink) 3%); --sand: color-mix(in srgb, var(--paper), var(--ink) 8%);
+  --line: color-mix(in srgb, var(--paper), var(--ink) 13%); --stroke: color-mix(in srgb, var(--paper), var(--ink) 22%);
+  --label: color-mix(in srgb, var(--ink), var(--paper) 22%); --muted: color-mix(in srgb, var(--ink), var(--paper) 35%);
+  --tint: color-mix(in srgb, var(--surface), var(--accent) 14%); --good: var(--accent); }
+/* Horizon scene seen through a lens, in CSS only; follows every theme. */
+[data-theme] .hero { background:
+  radial-gradient(circle at 84% 38%, color-mix(in srgb, var(--accent) 45%, transparent) 0 15px, transparent 16px 27px,
+    color-mix(in srgb, var(--accent) 35%, transparent) 28px 29px, transparent 30px 43px,
+    color-mix(in srgb, var(--accent) 18%, transparent) 44px 45px, transparent 46px),
+  radial-gradient(75% 48% at 88% 108%, color-mix(in srgb, var(--accent) 30%, transparent) 0 68%, transparent 70%),
+  radial-gradient(95% 40% at 30% 112%, color-mix(in srgb, var(--accent) 16%, transparent) 0 68%, transparent 70%),
+  linear-gradient(var(--cream), color-mix(in srgb, var(--cream), var(--accent) 10%)); }
+[data-theme] .tab[aria-selected="true"] { color: var(--paper); }
+[data-theme] .open-panel:hover { background: var(--sand); }
+[data-theme] .head .primary { background: var(--accent); color: var(--paper); }
+[data-theme] .head .primary:hover:not(:disabled) { background: var(--accent); filter: brightness(1.12); }
+[data-theme] .head .primary.on, [data-theme] .head .primary.on:hover:not(:disabled) {
+  background: var(--tint); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.custom-time { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.settings input[type=number] { appearance: auto; width: 72px; height: 28px; margin-left: auto; padding: 0 8px;
+  border: 1px solid var(--stroke); border-radius: 8px; background: var(--cream); color: inherit; }
+#resetDefaults { width: 100%; margin-top: 10px; }
+[data-theme] .section[data-id=alerts], [data-theme] #summaryAlerts {
+  background: color-mix(in srgb, var(--surface), var(--warn) 14%); border-color: var(--warn); }
+.settings input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.file-btn { padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--accent);
+  background: var(--tint); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+.file-btn:hover { background: var(--accent); color: var(--paper); }
+.settings input[type=file]:focus-visible + .file-btn { outline: 2px solid var(--accent); outline-offset: 2px; }
+#toolsToggle { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; padding: 2px; margin-bottom: 4px; color: var(--muted); font-size: 12px; }
+#toolsToggle:has(+ .tools[hidden]) { display: none; }
+.tools.collapsed { display: none; }
+.tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#shotMenu { width: 190px; bottom: 120px; padding: 6px; }
+#shotMenu button { justify-content: flex-start; padding: 0 12px; height: 40px; border: 0; border-radius: 10px; font-size: 13px; }
+[data-theme=brass] { color-scheme:light; --paper:#fbf8ef; --surface:#ffffff; --ink:#1d2126; --accent:#8a5a00; --warn:#8f4a0a; --bad:#b02a1c; }
+[data-theme=chart] { color-scheme:light; --paper:#f1f6f8; --surface:#ffffff; --ink:#10252f; --accent:#006d8f; --warn:#8f4a0a; --bad:#b02a1c; }
+[data-theme=sea-glass] { color-scheme:light; --paper:#eef8f4; --surface:#fbfffd; --ink:#12261f; --accent:#007a5e; --warn:#8f4a0a; --bad:#b02a1c; }
+[data-theme=coral] { color-scheme:light; --paper:#fff4f1; --surface:#ffffff; --ink:#2b1a18; --accent:#b8402c; --warn:#8f4a0a; --bad:#b02a1c; }
+[data-theme=lilac] { color-scheme:light; --paper:#f6f3fc; --surface:#ffffff; --ink:#211b30; --accent:#6a47b8; --warn:#8f4a0a; --bad:#b02a1c; }
+[data-theme=rose] { color-scheme:light; --paper:#fdf2f6; --surface:#ffffff; --ink:#2d1822; --accent:#ad2e68; --warn:#8f4a0a; --bad:#b02a1c; }
+[data-theme=sand] { color-scheme:light; --paper:#f7f0e1; --surface:#fffaf0; --ink:#2a2318; --accent:#855b21; --warn:#8f4a0a; --bad:#b02a1c; }
+[data-theme=sky] { color-scheme:light; --paper:#f0f6ff; --surface:#ffffff; --ink:#111d33; --accent:#1d5fc4; --warn:#8f4a0a; --bad:#b02a1c; }
+[data-theme=moss] { color-scheme:light; --paper:#f3f6ea; --surface:#fdfef8; --ink:#1e2415; --accent:#52701c; --warn:#8f4a0a; --bad:#b02a1c; }
+[data-theme=paper] { color-scheme:light; --paper:#ffffff; --surface:#ffffff; --ink:#111111; --accent:#333333; --warn:#8f4a0a; --bad:#b02a1c; }
+[data-theme=slate] { color-scheme:light; --paper:#eef0f3; --surface:#ffffff; --ink:#171b22; --accent:#43546e; --warn:#8f4a0a; --bad:#b02a1c; }
+[data-theme=citrus] { color-scheme:light; --paper:#fffbe8; --surface:#ffffff; --ink:#26200a; --accent:#9a5200; --warn:#8f4a0a; --bad:#b02a1c; }
+[data-theme=midnight] { color-scheme:dark; --paper:#0d1526; --surface:#152038; --ink:#e6ecf8; --accent:#7fb0ff; --warn:#ffc061; --bad:#ff8a80; }
+[data-theme=abyss] { color-scheme:dark; --paper:#06181c; --surface:#0d262c; --ink:#dcf2f2; --accent:#3fd0c4; --warn:#ffc061; --bad:#ff8a80; }
+[data-theme=lantern] { color-scheme:dark; --paper:#191410; --surface:#251e17; --ink:#f5ead9; --accent:#f0ae4a; --warn:#ffc061; --bad:#ff8a80; }
+[data-theme=forest] { color-scheme:dark; --paper:#0e1a13; --surface:#17271d; --ink:#e2f0e4; --accent:#79cf8e; --warn:#ffc061; --bad:#ff8a80; }
+[data-theme=plum] { color-scheme:dark; --paper:#1a1022; --surface:#271933; --ink:#f1e6f8; --accent:#cf97f2; --warn:#ffc061; --bad:#ff8a80; }
+[data-theme=ember] { color-scheme:dark; --paper:#1d100e; --surface:#2b1916; --ink:#f8e6e1; --accent:#ff8a6b; --warn:#ffc061; --bad:#ff8a80; }
+[data-theme=graphite] { color-scheme:dark; --paper:#16181b; --surface:#212429; --ink:#eceef1; --accent:#a9bbd6; --warn:#ffc061; --bad:#ff8a80; }
+[data-theme=oled] { color-scheme:dark; --paper:#000000; --surface:#0e0e10; --ink:#f2f2f2; --accent:#6fd3ff; --warn:#ffc061; --bad:#ff8a80; }
+[data-theme=nebula] { color-scheme:dark; --paper:#11112a; --surface:#1b1b3d; --ink:#e8e8ff; --accent:#9d9bff; --warn:#ffc061; --bad:#ff8a80; }
+[data-theme=wine] { color-scheme:dark; --paper:#1f0c14; --surface:#2f1420; --ink:#f9e4ec; --accent:#f48ab0; --warn:#ffc061; --bad:#ff8a80; }
+[data-theme=terminal] { color-scheme:dark; --paper:#07120a; --surface:#0d1d11; --ink:#d5f5dc; --accent:#4fe37a; --warn:#ffc061; --bad:#ff8a80; }
+[data-theme=nord] { color-scheme:dark; --paper:#2b303b; --surface:#353c4a; --ink:#eceff4; --accent:#88c0d0; --warn:#ffc061; --bad:#ff8a80; }
+[data-theme=system] { color-scheme:light; --paper:#fbf8ef; --surface:#ffffff; --ink:#1d2126; --accent:#8a5a00; --warn:#8f4a0a; --bad:#b02a1c; }
+@media (prefers-color-scheme: dark) {
+[data-theme=system] { color-scheme:dark; --paper:#0d1526; --surface:#152038; --ink:#e6ecf8; --accent:#7fb0ff; --warn:#ffc061; --bad:#ff8a80; }
+}
+:root[data-font=custom], .panel[data-font=custom] { --sans:SpyglassCustom, system-ui, sans-serif; --serif:SpyglassCustom, system-ui, sans-serif; }
+:root[data-font=system], .panel[data-font=system] { --sans:system-ui, sans-serif; --serif:system-ui, sans-serif; }
+:root[data-font=serif], .panel[data-font=serif] { --sans:Georgia, 'Times New Roman', serif; --serif:Georgia, 'Times New Roman', serif; }
+:root[data-font=rounded], .panel[data-font=rounded] { --sans:'Nunito', 'SF Pro Rounded', 'Segoe UI Variable', sans-serif; --serif:'Nunito', 'SF Pro Rounded', 'Segoe UI Variable', sans-serif; }
+:root[data-font=mono], .panel[data-font=mono] { --sans:'Cascadia Code', 'JetBrains Mono', Consolas, monospace; --serif:'Cascadia Code', 'JetBrains Mono', Consolas, monospace; }
+
+/* Menus open above their own button. */
+.tools > .disclosure { position: relative; }
+.tools > .disclosure > #shotMenu, .tools > .disclosure > #exportMenu {
+  left: 0; right: 0; top: auto; bottom: calc(100% + 6px); width: auto; }
+/* Theme timer: one segmented pill. */
+.rotate-row { display: flex; flex-direction: column; gap: 6px; padding: 10px 0; border-top: 1px solid var(--line); }
+.chips { display: flex; gap: 2px; padding: 3px; border-radius: 20px; background: var(--sand); }
+.settings .chips label { flex: 1; justify-content: center; min-height: 0; border: 0; position: relative; }
+.settings .chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.settings .chips input::before { display: none; }
+.chips span { width: 100%; text-align: center; padding: 4px 0; border-radius: 20px; font-size: 12px; }
+.chips input:checked + span { background: var(--accent); color: var(--paper); }
+.chips input:focus-visible + span { outline: 2px solid var(--accent); }

@@ -1,0 +1,199 @@
+@font-face {
+  font-family: Fraunces;
+  src: url('fonts/fraunces.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('fonts/dm-sans.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+:root {
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --serif: Fraunces, Georgia, serif;
+}
+body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* Chrome gives extension bodies a smaller font in its user-agent sheet. */
+  font: inherit;
+  margin: 0;
+  background: var(--paper);
+}
+.head .primary, .tools button, .open-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  background: var(--paper);
+  font-weight: 550;
+  border: 1px solid var(--stroke);
+  border-radius: 24px;
+  height: 36px;
+  font-size: 12.5px;
+}
+.head .primary {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  padding: 0 14px;
+  margin-left: 4px;
+  box-shadow: 0 3px 8px #1b1c1417;
+}
+.head .primary.on { background: var(--accent); }
+.head .primary:disabled { opacity: .5; }
+.head .primary:hover:not(:disabled) { background: #34352d; box-shadow: 0 4px 10px #1b1c142e; }
+.head .primary.on:hover { background: #004c37; }
+.head .primary:hover:not(:active, :disabled), .tools button:hover:not(:active), .open-panel:hover:not(:active) {
+  transform: translateY(-1px);
+}
+.menu {
+  position: absolute;
+  width: min(308px, calc(100% - 24px));
+  right: 12px;
+  z-index: 4;
+  padding: 12px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 44px #40311824, 0 3px 6px #4031180d;
+  animation: arrive 130ms ease-out;
+  max-height: calc(100vh - 74px);
+  overflow: auto;
+}
+.settings { top: calc(100% + 4px); }
+.settings h2 { font: 500 20px var(--serif); letter-spacing: -.04em; margin: 2px 0 8px; }
+.settings label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 43px;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+.settings select {
+  border: 1px solid var(--stroke);
+  background: var(--cream);
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+.settings input {
+  flex: none;
+  appearance: none;
+  margin: 0;
+  height: 20px;
+  width: 34px;
+  border-radius: 20px;
+  background: #97978d;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+.settings input::before {
+  content: '';
+  display: block;
+  height: 16px;
+  width: 16px;
+  margin: 2px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 2px #1b1c1433;
+  transition: transform 140ms ease;
+}
+.settings input:checked { background: var(--accent); }
+.settings input:checked::before { transform: translateX(14px); }
+@media (forced-colors: active) {
+  .settings input { appearance: auto; }
+  .settings input::before { display: none; }
+}
+
+.source-toggle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+  text-align: left;
+  padding: 10px 4px;
+  margin: 4px 0 8px;
+  border-radius: 12px;
+}
+.source-toggle:not(:disabled):hover, .source-toggle[aria-expanded=true] { background: var(--sand); }
+.source-toggle:disabled .chevron { display: none; }
+.source-toggle > .video { margin: 0 2px; color: var(--accent); }
+.source-info { flex: 1; min-width: 0; }
+.source-info span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#targetTitle { font-weight: 590; }
+#targetUrl { color: var(--muted); font-size: 11.5px; }
+#videoCount { font-size: 12px; color: var(--label); white-space: nowrap; }
+.videos { margin-bottom: 12px; max-height: 200px; overflow: auto; }
+.frame-label { padding: 6px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.video-option {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 6px;
+  border-radius: 12px;
+  padding: 9px;
+  text-align: left;
+}
+.video-option:hover { background: var(--sand); }
+.video-option:focus-visible { outline-offset: -2px; }
+.video-option[aria-pressed=true] { background: var(--tint); color: var(--accent); }
+.video-name { grid-column: 2; font-weight: 600; overflow-wrap: anywhere; }
+.video-detail { grid-column: 2 / 4; color: var(--label); font-size: 11.5px; }
+.video-state { font-size: 12px; }
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.tools button { width: 100%; }
+.tools button:hover, .open-panel:hover, .tools button[aria-expanded=true] { background: var(--sand); }
+#exportMenu { width: 182px; bottom: 80px; padding: 6px; }
+#exportMenu button {
+  font-size: 13px;
+  justify-content: flex-start;
+  padding: 0 12px;
+  gap: 10px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+}
+.empty .hero { min-height: clamp(140px, 40vw, 232px); }
+.empty .hero-value { font-size: clamp(25px, 7.5vw, 39px); max-width: 64%; text-wrap: balance; }
+.empty .source-toggle { margin-bottom: 0; }
+.placeholder {
+  text-align: center;
+  padding: 26px 4px 16px;
+  border-top: 1px solid var(--line);
+}
+.placeholder h2 { font: 500 22px/1.2 var(--serif); letter-spacing: -.04em; margin: 0; }
+.placeholder p { margin: 9px auto 22px; color: var(--label); max-width: 32ch; line-height: 1.55; }
+.shortcut { display: flex; align-items: center; justify-content: center; gap: 4px; color: var(--muted); font-size: 12px; }
+kbd { font: 500 11px var(--sans); padding: 2px 6px; color: var(--label); border: 1px solid var(--stroke); border-bottom-width: 2px; background: var(--cream); border-radius: 5px; }
+kbd:last-child { margin-right: 5px; }
+
+@media (max-width: 349px) {
+  :root { --gutter: 10px; --card-padding: 11px; }
+  .head { gap: 2px; }
+  .brand { font-size: 20px; }
+  .head .primary { padding-inline: 10px; }
+  .tools button { gap: 4px; font-size: 12px; }
+  #exportToggle .chevron { display: none; }
+  .tab { font-size: 12px; }
+  .metric-value { font-size: 18px; }
+  .metric-unit { font-size: 10px; }
+  .chart { grid-template-columns: 5.4em 1fr 6.8em; font-size: 12px; }
+}
+@media (max-width: 285px) {
+  .primary .icon, .tools .icon, .source-toggle .video { display: none; }
+  .tools { gap: 3px; }
+  .metric-label, .tab { font-size: 11px; }
+}

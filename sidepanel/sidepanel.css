@@ -1,0 +1,26 @@
+html, body { height: 100%; }
+body { max-width: 740px; margin-inline: auto; }
+nav { flex: none; display: flow-root; }
+@media (min-width: 540px) {
+  :root { --gutter: 22px; }
+  .tab-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .metrics, [data-id=history], [data-id=requests] { grid-column: 1 / -1; }
+  .hero { min-height: min(31vw, 230px); }
+  .chart { grid-template-columns: 8em 1fr 9em; }
+}
+@media (max-height: 540px) {
+  .head { padding-top: 6px; }
+  .hero, .empty .hero { min-height: 96px; padding-block: 4px 28px; background-size: 100% 100%; }
+  .hero-value { font-size: 32px; }
+  .hero-detail { display: none; }
+  .tabs { margin-top: -16px; }
+  .foot { padding-block: 6px; }
+}
+@media (max-height: 390px) {
+  .hero, .empty .hero { min-height: 50px; padding: 4px var(--gutter); background: var(--cream); }
+  .hero-meta { display: none; }
+  .hero-value { font-size: 24px; }
+  .tabs { margin-top: 0; }
+  .status { display: none; }
+  .tools { margin-bottom: 0; }
+}
