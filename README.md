@@ -2,7 +2,7 @@
 
 A Chrome extension that shows what your browser is actually receiving and playing for any HTML5 video.
 
-Forked from the [Mirqab](https://chromewebstore.google.com/detail/njbhmgldamdojpimengllfipaipcinfk) extension.
+Forked from the <a href="https://chromewebstore.google.com/detail/njbhmgldamdojpimengllfipaipcinfk" target="_blank" rel="noopener noreferrer">Mirqab</a>  extension.
 
 ## Features
 - Real resolution, frame rate, dropped frames, buffer and live latency
